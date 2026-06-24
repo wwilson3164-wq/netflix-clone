@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netflix</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/remote.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     LANDING PAGE — igual a Netflix real
+══════════════════════════════════════════════ -->
+<div id="login-screen">
+  <div class="login-bg"></div>
+
+  <div class="login-top">
+    <span class="netflix-logo">NETFLIX</span>
+    <button class="btn-login-top" onclick="showSignIn()">Iniciar sesión</button>
+  </div>
+
+  <div class="login-hero">
+    <h1>Películas y series ilimitadas y mucho más</h1>
+    <p>Disfruta donde quieras. Cancela cuando quieras.</p>
+    <p class="login-sub">¿Quieres ver Netflix? Ingresa tu correo para comenzar o reiniciar tu membresía.</p>
+
+    <div class="login-form">
+      <input type="email" id="landing-email" placeholder="Correo electrónico o número de teléfono">
+      <button class="btn-started" onclick="showSignIn()">Comenzar &rsaquo;</button>
+    </div>
+
+    <div class="login-features">
+      <div class="login-feature"><span>📺</span>Ver en cualquier pantalla</div>
+      <div class="login-feature"><span>⬇️</span>Descarga y sin conexión</div>
+      <div class="login-feature"><span>👨‍👩‍👧</span>Perfiles infantiles</div>
+      <div class="login-feature"><span>🔄</span>Cancela cuando quieras</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SIGN-IN MODAL — usuario + contraseña
+══════════════════════════════════════════════ -->
+<div id="signin-screen" style="display:none">
+  <div class="signin-bg"></div>
+  <div class="signin-top">
+    <span class="netflix-logo">NETFLIX</span>
+  </div>
+  <div class="signin-center">
+    <div class="signin-box">
+      <h2 class="signin-title">Iniciar sesión</h2>
+
+      <div id="signin-error" class="signin-error" style="display:none">
+        <svg viewBox="0 0 24 24" fill="#e87c03" width="18" height="18" style="flex-shrink:0">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+        </svg>
+        <span id="signin-error-msg">Usuario o contraseña incorrectos.</span>
+      </div>
+
+      <div class="signin-field">
+        <input type="email" id="signin-email" class="signin-input"
+               placeholder=" " autocomplete="email"
+               oninput="clearSigninError()" onkeydown="if(event.key==='Enter') focusPassword()">
+        <label class="signin-label" for="signin-email">Correo electrónico o número de teléfono</label>
+      </div>
+
+      <div class="signin-field">
+        <input type="password" id="signin-password" class="signin-input"
+               placeholder=" " autocomplete="current-password"
+               oninput="clearSigninError()" onkeydown="if(event.key==='Enter') doLogin()">
+        <label class="signin-label" for="signin-password">Contraseña</label>
+        <button class="signin-show-pass" onclick="togglePassword()" id="show-pass-btn" type="button">MOSTRAR</button>
+      </div>
+
+      <button class="signin-btn" onclick="doLogin()">Iniciar sesión</button>
+
+      <div class="signin-options">
+        <label class="signin-remember">
+          <input type="checkbox" id="remember-me" checked>
+          <span>Recuérdame</span>
+        </label>
+        <a class="signin-help" onclick="showToastGlobal('❓ ¿Necesitas ayuda?')">¿Necesitas ayuda?</a>
+      </div>
+
+      <div class="signin-register">
+        <span class="signin-register-text">¿Eres nuevo en Netflix?</span>
+        <a class="signin-register-link" onclick="showRegister()">Crea una cuenta</a>
+      </div>
+
+      <p class="signin-disclaimer">
+        Esta página está protegida por Google reCAPTCHA para asegurarse de que no eres un bot.
+        <a>Más información.</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ REGISTER ══ -->
+<div id="register-screen" style="display:none">
+  <div class="signin-bg"></div>
+  <div class="signin-top">
+    <span class="netflix-logo">NETFLIX</span>
+  </div>
+  <div class="signin-center">
+    <div class="signin-box register-box">
+      <h2 class="signin-title">Crear cuenta</h2>
+
+      <div id="reg-error" class="signin-error" style="display:none">
+        <svg viewBox="0 0 24 24" fill="#e87c03" width="18" height="18" style="flex-shrink:0">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+        </svg>
+        <span id="reg-error-msg">Error al registrarse.</span>
+      </div>
+
+      <div class="signin-field">
+        <input type="text" id="reg-name" class="signin-input"
+               placeholder=" " autocomplete="name"
+               oninput="clearRegisterError()">
+        <label class="signin-label" for="reg-name">Nombre completo</label>
+      </div>
+
+      <div class="signin-field">
+        <input type="email" id="reg-email" class="signin-input"
+               placeholder=" " autocomplete="email"
+               oninput="clearRegisterError()">
+        <label class="signin-label" for="reg-email">Correo electrónico</label>
+      </div>
+
+      <div class="signin-field">
+        <input type="password" id="reg-password" class="signin-input"
+               placeholder=" " autocomplete="new-password"
+               oninput="clearRegisterError()">
+        <label class="signin-label" for="reg-password">Contraseña (mín. 6 caracteres + 1 número)</label>
+        <button class="signin-show-pass" onclick="toggleRegPassword()" id="reg-show-pass-btn" type="button">MOSTRAR</button>
+      </div>
+
+      <div class="signin-field">
+        <input type="password" id="reg-confirm" class="signin-input"
+               placeholder=" " autocomplete="new-password"
+               oninput="clearRegisterError()">
+        <label class="signin-label" for="reg-confirm">Confirmar contraseña</label>
+      </div>
+
+      <button class="signin-btn" id="reg-btn" onclick="doRegister()">Crear cuenta</button>
+
+      <div class="signin-register" style="margin-top:16px">
+        <span class="signin-register-text">¿Ya tienes cuenta?</span>
+        <a class="signin-register-link" onclick="showSignIn()">Inicia sesión</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     APP
+══════════════════════════════════════════════ -->
+<div id="app">
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <span class="netflix-logo nav-logo" onclick="goPage('home')">NETFLIX</span>
+    <div class="nav-links">
+      <a class="nav-link active" data-page="home">Inicio</a>
+      <a class="nav-link" data-page="series">Series</a>
+      <a class="nav-link" data-page="movies">Películas</a>
+      <a class="nav-link" data-page="new">Novedades</a>
+      <a class="nav-link" data-page="mylist">Mi lista</a>
+    </div>
+    <div class="nav-right">
+      <button class="nav-icon-btn" onclick="toggleSearch()" title="Buscar">
+        <svg viewBox="0 0 24 24" fill="white" width="20" height="20">
+          <path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+        </svg>
+      </button>
+      <button class="nav-icon-btn" onclick="showToast('🔔 Sin notificaciones nuevas')" title="Notificaciones">
+        <svg viewBox="0 0 24 24" fill="white" width="20" height="20">
+          <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+        </svg>
+      </button>
+      <div class="nav-avatar-wrap">
+        <div class="nav-avatar">
+          <svg viewBox="0 0 24 24" fill="white" width="22" height="22">
+            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+          </svg>
+        </div>
+        <div class="nav-dropdown">
+          <a onclick="showToast('👤 Gestionar perfiles')">Gestionar perfiles</a>
+          <a onclick="showToast('🔄 Transferir perfil')">Transferir perfil</a>
+          <a onclick="showToast('⚙️ Cuenta')">Cuenta</a>
+          <a onclick="showToast('❓ Centro de ayuda')">Centro de ayuda</a>
+          <hr>
+          <a onclick="logout()">Cerrar sesión de Netflix</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SEARCH BAR -->
+  <div id="search-bar">
+    <svg viewBox="0 0 24 24" fill="#aaa" width="22" height="22" style="flex-shrink:0">
+      <path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+    </svg>
+    <input type="text" id="search-input"
+           placeholder="Buscar títulos, personas, géneros"
+           oninput="doSearch(this.value)">
+    <button onclick="toggleSearch()" title="Cerrar búsqueda">✕</button>
+  </div>
+
+  <!-- ══ HOME ══ -->
+  <div id="page-home">
+    <div class="hero" id="hero">
+      <div class="hero-bg" id="hero-bg"></div>
+      <div class="hero-gradient"></div>
+      <div class="hero-content">
+        <div class="hero-type-badge" id="hero-type-badge">🎬 PELÍCULA</div>
+        <div class="hero-logo-title" id="hero-logo-title"></div>
+        <div class="hero-meta">
+          <span class="hero-score"  id="hero-score"></span>
+          <span id="hero-year"></span>
+          <span class="hero-rating">+16</span>
+        </div>
+        <div class="hero-desc" id="hero-desc"></div>
+        <div class="hero-btns">
+          <button class="btn-play" onclick="openModal(currentHero, currentHero?.media_type||'movie')">
+            <svg viewBox="0 0 24 24" fill="black" width="20" height="20"><path d="M8 5v14l11-7z"/></svg>
+            Reproducir
+          </button>
+          <button class="btn-info" onclick="openModal(currentHero, currentHero?.media_type||'movie')">
+            <svg viewBox="0 0 24 24" fill="white" width="20" height="20">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+            </svg>
+            Más información
+          </button>
+        </div>
+      </div>
+      <div class="hero-dots" id="hero-dots"></div>
+    </div>
+    <div class="rows-section" id="rows-home"></div>
+  </div>
+
+  <!-- ══ SERIES ══ -->
+  <div id="page-series" class="sub-page">
+    <div class="sub-hero series-hero"><h1>Series</h1></div>
+    <div class="rows-section" id="rows-series"></div>
+  </div>
+
+  <!-- ══ PELÍCULAS ══ -->
+  <div id="page-movies" class="sub-page">
+    <div class="sub-hero movies-hero"><h1>Películas</h1></div>
+    <div class="rows-section" id="rows-movies"></div>
+  </div>
+
+  <!-- ══ NOVEDADES ══ -->
+  <div id="page-new" class="sub-page">
+    <div class="sub-hero new-hero"><h1>Novedades</h1></div>
+    <div class="rows-section" id="rows-new"></div>
+  </div>
+
+  <!-- ══ MI LISTA ══ -->
+  <div id="page-mylist" class="sub-page">
+    <div class="sub-hero mylist-hero"><h1>Mi lista</h1></div>
+    <div class="rows-section" id="rows-mylist"></div>
+  </div>
+
+  <!-- ══ BÚSQUEDA ══ -->
+  <div id="page-search" class="sub-page">
+    <div class="rows-section" id="rows-search" style="padding-top:20px">
+      <p class="search-hint">Escribe para buscar películas y series...</p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      <a>Preguntas frecuentes</a><a>Centro de ayuda</a><a>Cuenta</a>
+      <a>Prensa</a><a>Empleos</a><a>Formas de ver</a>
+      <a>Términos de uso</a><a>Privacidad</a><a>Información corporativa</a>
+    </div>
+    <p style="margin-top:14px;color:#737373;font-size:13px">© 2025 Netflix, Inc.</p>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     MODAL
+══════════════════════════════════════════════ -->
+<div id="modal">
+  <div class="modal-box" id="modal-box">
+
+    <!-- Video / Tráiler -->
+    <div class="modal-video" id="modal-video">
+      <div class="modal-placeholder" id="modal-placeholder" onclick="document.getElementById('modal-play-icon').click()">
+        <button class="modal-big-play" id="modal-play-icon">
+          <svg viewBox="0 0 24 24" fill="white" width="42" height="42"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <span>Reproducir tráiler</span>
+      </div>
+      <!-- Controles de video overlay -->
+      <div class="video-controls" id="video-controls">
+        <button id="vc-playpause" onclick="vcTogglePlay()" title="Play/Pausa">
+          <svg viewBox="0 0 24 24" fill="white" width="16" height="16"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+        <button onclick="vcRew()"  title="Retroceder 10s">
+          <svg viewBox="0 0 24 24" fill="white" width="14" height="14"><path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z"/></svg>
+        </button>
+        <button onclick="vcFF()"   title="Adelantar 10s">
+          <svg viewBox="0 0 24 24" fill="white" width="14" height="14"><path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z"/></svg>
+        </button>
+        <div class="vc-vol">
+          <button id="vc-mute" onclick="vcMute()" title="Silenciar/Activar">🔇</button>
+          <input type="range" id="vol-slider" min="0" max="100" value="80"
+                 oninput="vcSetVol(this.value)" title="Volumen">
+        </div>
+        <button class="vc-fs" onclick="vcFullscreen()" title="Pantalla completa">⛶</button>
+      </div>
+    </div>
+
+    <button class="modal-close" onclick="closeModal()" title="Cerrar">✕</button>
+
+    <div class="modal-body">
+      <div class="modal-top">
+        <div class="modal-left">
+          <div class="modal-title"  id="modal-title"></div>
+          <div class="modal-meta2">
+            <span class="modal-match" id="modal-match"></span>
+            <span id="modal-year"></span>
+            <span id="modal-runtime"></span>
+            <span class="modal-hd">HD</span>
+          </div>
+          <div class="modal-desc" id="modal-desc"></div>
+        </div>
+        <div class="modal-right">
+          <button class="modal-play-btn" id="modal-play-btn">
+            <svg viewBox="0 0 24 24" fill="black" width="18" height="18"><path d="M8 5v14l11-7z"/></svg>
+            Reproducir
+          </button>
+          <div class="modal-icon-row">
+            <button class="modal-icon-btn" id="mylist-btn" onclick="toggleMyList()" title="Mi lista">+</button>
+            <button class="modal-icon-btn" onclick="showToast('👍 ¡Genial!')">👍</button>
+            <button class="modal-icon-btn" onclick="showToast('👎')">👎</button>
+            <button class="modal-icon-btn" onclick="showToast('🔗 Enlace copiado')">🔗</button>
+          </div>
+          <div class="modal-genre-wrap">
+            <span style="color:#777;font-size:13px">Géneros: </span>
+            <span id="modal-genres" style="font-size:13px;color:#ddd"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Episodios (solo series) -->
+      <div id="modal-episodes-section" style="display:none">
+        <div class="episodes-header">
+          <h3>Episodios</h3>
+          <select id="season-select" onchange="loadSeason(this.value)"></select>
+        </div>
+        <div id="episodes-list"></div>
+      </div>
+
+      <!-- Similares -->
+      <div id="modal-similar"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     CONTROL REMOTO
+══════════════════════════════════════════════ -->
+<div id="remote-wrap" style="display:none">
+  <button id="remote-toggle" onclick="toggleRemote()" title="Control remoto">
+    <svg viewBox="0 0 24 24" fill="white" width="22" height="22">
+      <path d="M17 1H7C5.9 1 5 1.9 5 3v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm-5 20c-.83 0-1.5-.67-1.5-1.5S11.17 18 12 18s1.5.67 1.5 1.5S12.83 21 12 21zm6-4H6V4h12v13z"/>
+    </svg>
+  </button>
+  <div id="remote" class="remote-hidden">
+    <div class="remote-body">
+
+      <!-- Indicador de modo actual -->
+      <div id="remote-mode-indicator">🏠 Navegando</div>
+
+      <!-- Fila top -->
+      <div class="remote-top-row">
+        <button class="rem-power" onclick="remPower()" title="Cerrar sesión">⏻</button>
+        <span class="remote-brand">NETFLIX</span>
+        <button class="rem-input" onclick="remCh(1)">CH+</button>
+      </div>
+
+      <!-- Botón Netflix / Home -->
+      <div class="remote-netflix-btn" onclick="remHome()">
+        <span>NETFLIX</span>
+      </div>
+
+      <!-- Fila acciones rápidas -->
+      <div class="remote-row3">
+        <button class="rem-sm" onclick="remHome()" title="Inicio">🏠</button>
+        <button class="rem-sm" onclick="toggleSearch()" title="Buscar">🔍</button>
+        <button class="rem-sm" onclick="toggleMyList()" title="Mi lista">❤️</button>
+      </div>
+
+      <!-- D-PAD -->
+      <div class="remote-dpad-area">
+        <div class="remote-dpad">
+          <button class="dpad-up"    onclick="remUp()"    title="↑ Arriba / Vol+">▲</button>
+          <button class="dpad-left"  onclick="remLeft()"  title="◀ Izquierda / −10s">◀</button>
+          <button class="dpad-ok"    onclick="remOK()"    title="OK / Play-Pause">OK</button>
+          <button class="dpad-right" onclick="remRight()" title="▶ Derecha / +10s">▶</button>
+          <button class="dpad-down"  onclick="remDown()"  title="↓ Abajo / Vol−">▼</button>
+        </div>
+      </div>
+
+      <!-- Volver / Info / Voz -->
+      <div class="remote-row3">
+        <button class="rem-sm" onclick="remBack()"  title="Volver">↩</button>
+        <button class="rem-sm" onclick="remInfo()"  title="Info">ℹ</button>
+        <button class="rem-sm" onclick="showToast('🎙️ Búsqueda por voz')">🎙️</button>
+      </div>
+
+      <!-- Reproducción -->
+      <div class="remote-playbar">
+        <button onclick="remRew()"   title="⏮ −10s">⏮</button>
+        <button onclick="remPause()" title="⏸ Pausar">⏸</button>
+        <button onclick="remPlay()"  title="▶ Reproducir">▶</button>
+        <button onclick="remFF()"    title="⏭ +10s">⏭</button>
+      </div>
+
+      <!-- Vol / Mute / Ch -->
+      <div class="remote-volch">
+        <div class="rem-group">
+          <button onclick="remVol(10)"  title="Subir volumen">+</button>
+          <span>VOL</span>
+          <button onclick="remVol(-10)" title="Bajar volumen">−</button>
+        </div>
+        <button class="rem-mute" onclick="remMute()" title="Silenciar">🔇</button>
+        <div class="rem-group">
+          <button onclick="remCh(1)"  title="Página siguiente">+</button>
+          <span>CH</span>
+          <button onclick="remCh(-1)" title="Página anterior">−</button>
+        </div>
+      </div>
+
+      <!-- Barra de volumen visual -->
+      <div class="rem-vol-bar-wrap">
+        <span style="font-size:9px;color:#666">VOL</span>
+        <div class="rem-vol-bar">
+          <div class="rem-vol-fill" id="rem-vol-fill"></div>
+        </div>
+        <span id="rem-vol-num" style="font-size:9px;color:#aaa">80</span>
+      </div>
+
+      <!-- Numpad -->
+      <div class="remote-numpad">
+        <button onclick="remNum(1)" title="Inicio">1</button>
+        <button onclick="remNum(2)" title="Series">2</button>
+        <button onclick="remNum(3)" title="Películas">3</button>
+        <button onclick="remNum(4)" title="Novedades">4</button>
+        <button onclick="remNum(5)" title="Mi lista">5</button>
+        <button onclick="remNum(6)">6</button>
+        <button onclick="remNum(7)">7</button>
+        <button onclick="remNum(8)">8</button>
+        <button onclick="remNum(9)">9</button>
+        <button onclick="showToast('✱')">✱</button>
+        <button onclick="remNum(0)">0</button>
+        <button onclick="showToast('#')">#</button>
+      </div>
+
+      <!-- Leyenda numpad -->
+      <div class="remote-numpad-hint">
+        <span>INICIO</span>
+        <span>SERIES</span>
+        <span>PELIS</span>
+        <span>NUEVO</span>
+        <span>LISTA</span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <!-- Tooltip -->
+      <div class="rem-tooltip">
+        ↑↓ Vol · ◀▶ Seek<br>
+        OK Play/Pause · ↩ Volver
+      </div>
+
+      <div class="remote-brand-row"><span class="rem-model">RC-NF-2025</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- SCRIPTS -->
+<script src="js/api.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/modal.js"></script>
+<script src="js/remote.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

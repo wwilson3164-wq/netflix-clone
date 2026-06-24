@@ -1,0 +1,179 @@
+/* ── REMOTE WRAP ── */
+#remote-wrap {
+  position: fixed; bottom: 28px; right: 28px; z-index: 800;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+}
+#remote-toggle {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--red); border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(229,9,20,.55);
+  transition: transform .2s, background .2s;
+}
+#remote-toggle:hover { transform: scale(1.12); background: var(--red2) }
+
+/* ── REMOTE BODY ── */
+#remote {
+  background: linear-gradient(175deg, #1e1e1e 0%, #0a0a0a 100%);
+  border-radius: 24px; padding: 14px 12px 18px;
+  width: 200px;
+  box-shadow: 0 16px 60px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.08);
+  transition: opacity .3s, transform .3s;
+  transform-origin: bottom right;
+}
+.remote-hidden  { opacity: 0; transform: scale(.82); pointer-events: none }
+.remote-visible { opacity: 1; transform: scale(1);   pointer-events: all  }
+.remote-body { display: flex; flex-direction: column; gap: 8px }
+
+/* Indicador de modo */
+#remote-mode-indicator {
+  text-align: center; font-size: 9px; color: var(--red);
+  letter-spacing: 1px; font-weight: 700; padding: 3px 0;
+  background: rgba(229,9,20,.1); border-radius: 4px;
+  transition: all .3s;
+}
+
+/* Top row */
+.remote-top-row { display: flex; justify-content: space-between; align-items: center }
+.rem-power {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: #8b0000; border: none; color: #fff;
+  font-size: 14px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .2s; box-shadow: 0 0 8px rgba(139,0,0,.5);
+}
+.rem-power:hover { background: var(--red) }
+.remote-brand {
+  font-family: 'Bebas Neue', sans-serif; font-size: 12px;
+  color: var(--red); letter-spacing: 2px;
+}
+.rem-input {
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14);
+  color: #ccc; font-size: 9px; padding: 4px 7px; border-radius: 4px;
+  cursor: pointer; font-family: 'Inter', sans-serif; transition: background .2s;
+}
+.rem-input:hover { background: rgba(255,255,255,.18) }
+
+/* Netflix btn */
+.remote-netflix-btn {
+  background: var(--red); border-radius: 8px; padding: 7px;
+  text-align: center; cursor: pointer; transition: background .2s;
+  box-shadow: 0 2px 10px rgba(229,9,20,.45);
+}
+.remote-netflix-btn:hover { background: var(--red2) }
+.remote-netflix-btn span {
+  font-family: 'Bebas Neue', sans-serif; font-size: 17px;
+  letter-spacing: 3px; color: #fff;
+}
+
+/* Row 3 */
+.remote-row3 { display: flex; justify-content: space-around }
+.rem-sm {
+  width: 36px; height: 32px;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1);
+  border-radius: 7px; color: #ddd; font-size: 13px; cursor: pointer;
+  transition: background .2s;
+  display: flex; align-items: center; justify-content: center;
+}
+.rem-sm:hover { background: rgba(255,255,255,.2) }
+
+/* D-PAD */
+.remote-dpad-area { display: flex; justify-content: center; padding: 2px 0 }
+.remote-dpad {
+  display: grid;
+  grid-template-columns: 44px 44px 44px;
+  grid-template-rows:    44px 44px 44px;
+  gap: 2px;
+}
+.remote-dpad button {
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+  color: #fff; font-size: 13px; cursor: pointer;
+  border-radius: 5px; transition: background .15s, transform .1s;
+  display: flex; align-items: center; justify-content: center;
+}
+.remote-dpad button:hover  { background: rgba(255,255,255,.24) }
+.remote-dpad button:active { transform: scale(.93) }
+.dpad-up    { grid-column: 2; grid-row: 1; border-radius: 10px 10px 3px 3px !important }
+.dpad-left  { grid-column: 1; grid-row: 2; border-radius: 10px 3px 3px 10px !important }
+.dpad-ok    {
+  grid-column: 2; grid-row: 2;
+  background: rgba(229,9,20,.2) !important;
+  border: 2px solid rgba(229,9,20,.4) !important;
+  border-radius: 50% !important;
+  font-size: 10px !important; font-weight: 700; color: #ff6b6b !important;
+}
+.dpad-ok:hover { background: rgba(229,9,20,.5) !important }
+.dpad-right { grid-column: 3; grid-row: 2; border-radius: 3px 10px 10px 3px !important }
+.dpad-down  { grid-column: 2; grid-row: 3; border-radius: 3px 3px 10px 10px !important }
+
+/* Playbar */
+.remote-playbar { display: flex; justify-content: space-around }
+.remote-playbar button {
+  width: 36px; height: 32px;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1);
+  border-radius: 7px; color: #ddd; font-size: 14px; cursor: pointer;
+  transition: background .2s, transform .1s;
+}
+.remote-playbar button:hover  { background: rgba(255,255,255,.22) }
+.remote-playbar button:active { transform: scale(.9) }
+
+/* Vol/Ch */
+.remote-volch { display: flex; justify-content: space-between; align-items: center; gap: 4px }
+.rem-group { display: flex; flex-direction: column; align-items: center; gap: 3px }
+.rem-group button {
+  width: 34px; height: 24px;
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+  border-radius: 5px; color: #fff; font-size: 15px; cursor: pointer;
+  transition: background .2s;
+}
+.rem-group button:hover { background: rgba(255,255,255,.24) }
+.rem-group span { font-size: 8px; color: #888; letter-spacing: 1px }
+.rem-mute {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+  color: #ddd; font-size: 15px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .2s;
+}
+.rem-mute:hover { background: rgba(255,255,255,.22) }
+
+/* Vol bar */
+.rem-vol-bar-wrap { display: flex; align-items: center; gap: 6px }
+.rem-vol-bar {
+  flex: 1; height: 4px; background: rgba(255,255,255,.15);
+  border-radius: 2px; overflow: hidden;
+}
+.rem-vol-fill {
+  height: 100%; background: var(--red); border-radius: 2px;
+  transition: width .2s; width: 80%;
+}
+
+/* Numpad */
+.remote-numpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px }
+.remote-numpad button {
+  height: 30px; background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.1); border-radius: 5px;
+  color: #ddd; font-size: 13px; cursor: pointer;
+  transition: background .2s;
+}
+.remote-numpad button:hover { background: rgba(255,255,255,.22) }
+
+/* Leyenda del numpad */
+.remote-numpad-hint {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  margin-top: -4px;
+}
+.remote-numpad-hint span {
+  font-size: 7px; color: #444; text-align: center; letter-spacing: .5px;
+}
+
+.remote-brand-row { text-align: center; margin-top: 2px }
+.rem-model { font-size: 9px; color: #3a3a3a; letter-spacing: 1px }
+
+/* Tooltip del control */
+.remote-body .rem-tooltip {
+  font-size: 8px; color: #555; text-align: center;
+  padding: 3px; border-top: 1px solid rgba(255,255,255,.05);
+  line-height: 1.5;
+}
