@@ -150,11 +150,134 @@
       <div class="signin-register" style="margin-top:16px">
         <span class="signin-register-text">¿Ya tienes cuenta?</span>
         <a class="signin-register-link" onclick="showSignIn()">Inicia sesión</a>
+
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ══ PLANES ══ -->
+<div id="plans-screen" style="display:none">
+  <div class="signin-bg"></div>
+  <div class="signin-top">
+    <span class="netflix-logo">NETFLIX</span>
+  </div>
+  <div class="signin-center">
+    <div class="signin-box" style="max-width:700px;width:95%">
+      <h2 class="signin-title">Elige tu plan</h2>
+      <p style="color:#aaa;text-align:center;margin-bottom:24px">Sin compromisos. Cancela cuando quieras.</p>
+      <div class="plans-grid">
+        <div class="plan-card" onclick="selectPlan('Básico')">
+          <div class="plan-name">Básico</div>
+          <div class="plan-price">$8.99<span>/mes</span></div>
+          <div class="plan-quality">720p</div>
+          <ul class="plan-features">
+            <li>✅ Películas y series ilimitadas</li>
+            <li>✅ 1 pantalla a la vez</li>
+            <li>❌ Sin descargas</li>
+            <li>❌ Sin Ultra HD</li>
+          </ul>
+        </div>
+        <div class="plan-card selected" onclick="selectPlan('Estándar')">
+          <div class="plan-badge">MÁS POPULAR</div>
+          <div class="plan-name">Estándar</div>
+          <div class="plan-price">$15.49<span>/mes</span></div>
+          <div class="plan-quality">1080p Full HD</div>
+          <ul class="plan-features">
+            <li>✅ Películas y series ilimitadas</li>
+            <li>✅ 2 pantallas a la vez</li>
+            <li>✅ Descargas en 2 dispositivos</li>
+            <li>❌ Sin Ultra HD</li>
+          </ul>
+        </div>
+        <div class="plan-card" onclick="selectPlan('Premium')">
+          <div class="plan-name">Premium</div>
+          <div class="plan-price">$22.99<span>/mes</span></div>
+          <div class="plan-quality">4K Ultra HD</div>
+          <ul class="plan-features">
+            <li>✅ Películas y series ilimitadas</li>
+            <li>✅ 4 pantallas a la vez</li>
+            <li>✅ Descargas en 6 dispositivos</li>
+            <li>✅ Audio espacial</li>
+          </ul>
+        </div>
+      </div>
+      <button class="signin-btn" style="margin-top:24px" onclick="goToPayment()">Continuar</button>
+      <div class="signin-register" style="margin-top:16px">
+        <a class="signin-register-link" onclick="showRegister()">← Volver</a>
       </div>
     </div>
   </div>
 </div>
 
+<!-- ══ PAGO ══ -->
+<div id="payment-screen" style="display:none">
+  <div class="signin-bg"></div>
+  <div class="signin-top">
+    <span class="netflix-logo">NETFLIX</span>
+  </div>
+  <div class="signin-center">
+    <div class="signin-box">
+      <h2 class="signin-title">Configura tu pago</h2>
+      <div class="payment-plan-info">
+        <span id="payment-plan-name">Estándar</span>
+        <span id="payment-plan-price">$15.49/mes</span>
+      </div>
+      <div class="signin-field">
+        <input type="text" id="card-name" class="signin-input" placeholder=" ">
+        <label class="signin-label">Nombre en la tarjeta</label>
+      </div>
+      <div class="signin-field">
+        <input type="text" id="card-number" class="signin-input" placeholder=" "
+               oninput="formatCard(this)" maxlength="19">
+        <label class="signin-label">Número de tarjeta</label>
+      </div>
+      <div style="display:flex;gap:12px">
+        <div class="signin-field" style="flex:1">
+          <input type="text" id="card-expiry" class="signin-input" placeholder=" "
+                 oninput="formatExpiry(this)" maxlength="5">
+          <label class="signin-label">MM/AA</label>
+        </div>
+        <div class="signin-field" style="flex:1">
+          <input type="text" id="card-cvv" class="signin-input" placeholder=" "
+                 maxlength="4" oninput="this.value=this.value.replace(/\D/g,'')">
+          <label class="signin-label">CVV</label>
+        </div>
+      </div>
+      <div class="payment-secure">
+        🔒 Pago seguro. Tu información está protegida.
+      </div>
+      <button class="signin-btn" id="payment-btn" onclick="doPayment()">Suscribirme</button>
+      <div class="signin-register" style="margin-top:16px">
+        <a class="signin-register-link" onclick="showPlans()">← Cambiar plan</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SUSCRIPCIÓN VENCIDA ══ -->
+<div id="expired-screen" style="display:none">
+  <div class="signin-bg"></div>
+  <div class="signin-top">
+    <span class="netflix-logo">NETFLIX</span>
+  </div>
+  <div class="signin-center">
+    <div class="signin-box">
+      <div style="text-align:center;font-size:48px;margin-bottom:16px">⚠️</div>
+      <h2 class="signin-title">Tu membresía ha terminado</h2>
+      <p style="color:#aaa;text-align:center;margin-bottom:8px">
+        Tu suscripción al plan <strong id="expired-plan" style="color:#fff">Estándar</strong> venció el
+        <strong id="expired-date" style="color:#e50914"></strong>.
+      </p>
+      <p style="color:#aaa;text-align:center;margin-bottom:24px">
+        Renueva ahora para volver a disfrutar de Netflix.
+      </p>
+      <button class="signin-btn" id="renew-btn" onclick="doRenew()">Renovar suscripción</button>
+      <div style="text-align:center;margin-top:16px">
+        <a class="signin-register-link" onclick="logout()">Cerrar sesión</a>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- ══════════════════════════════════════════════
      APP

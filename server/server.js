@@ -29,8 +29,9 @@ function validatePassword(password) {
   return password.length >= 6 && /\d/.test(password);
 }
 
+// ── POST /api/register ──
 app.post('/api/register', async (req, res) => {
-  const { name, email, password } = req.body;
+  const { name, email, password, plan } = req.body;
   if (!name || name.trim().length < 2)
     return res.status(400).json({ error: 'El nombre debe tener al menos 2 caracteres.' });
   if (!validateEmail(email))
@@ -44,13 +45,23 @@ app.post('/api/register', async (req, res) => {
     return res.status(409).json({ error: 'Ya existe una cuenta con ese correo electrónico.' });
 
   const hashedPassword = await bcrypt.hash(password, 10);
+
+  // Calcular fecha de vencimiento (1 mes desde ahora)
+  const now = new Date();
+  const expiresAt = new Date(now);
+  expiresAt.setMonth(expiresAt.getMonth() + 1);
+
   const newUser = {
     id: Date.now(),
     name: name.trim(),
     email: email.toLowerCase(),
     password: hashedPassword,
-    created_at: new Date().toISOString()
+    plan: plan || 'Estándar',
+    subscriptionStart: now.toISOString(),
+    subscriptionExpires: expiresAt.toISOString(),
+    created_at: now.toISOString()
   };
+
   db.data.users.push(newUser);
   await db.write();
 
@@ -58,10 +69,17 @@ app.post('/api/register', async (req, res) => {
   res.status(201).json({
     message: '¡Cuenta creada exitosamente!',
     token,
-    user: { id: newUser.id, name: newUser.name, email: newUser.email }
+    user: {
+      id: newUser.id,
+      name: newUser.name,
+      email: newUser.email,
+      plan: newUser.plan,
+      subscriptionExpires: newUser.subscriptionExpires
+    }
   });
 });
 
+// ── POST /api/login ──
 app.post('/api/login', async (req, res) => {
   const { email, password } = req.body;
   if (!email || !password)
@@ -80,10 +98,53 @@ app.post('/api/login', async (req, res) => {
   res.json({
     message: 'Sesión iniciada correctamente.',
     token,
-    user: { id: user.id, name: user.name, email: user.email }
+    user: {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      plan: user.plan,
+      subscriptionExpires: user.subscriptionExpires
+    }
   });
 });
 
+// ── POST /api/renew ── Renovar suscripción
+app.post('/api/renew', async (req, res) => {
+  const authHeader = req.headers.authorization;
+  if (!authHeader?.startsWith('Bearer '))
+    return res.status(401).json({ error: 'No autenticado.' });
+
+  const token = authHeader.split(' ')[1];
+  try {
+    const decoded = jwt.verify(token, JWT_SECRET);
+    await db.read();
+    const user = db.data.users.find(u => u.id === decoded.id);
+    if (!user) return res.status(404).json({ error: 'Usuario no encontrado.' });
+
+    const now = new Date();
+    const expiresAt = new Date(now);
+    expiresAt.setMonth(expiresAt.getMonth() + 1);
+
+    user.subscriptionExpires = expiresAt.toISOString();
+    user.plan = req.body.plan || user.plan;
+    await db.write();
+
+    res.json({
+      message: '¡Suscripción renovada!',
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        plan: user.plan,
+        subscriptionExpires: user.subscriptionExpires
+      }
+    });
+  } catch (e) {
+    res.status(401).json({ error: 'Token inválido o expirado.' });
+  }
+});
+
+// ── GET /api/me ──
 app.get('/api/me', async (req, res) => {
   const authHeader = req.headers.authorization;
   if (!authHeader?.startsWith('Bearer '))
@@ -95,7 +156,15 @@ app.get('/api/me', async (req, res) => {
     await db.read();
     const user = db.data.users.find(u => u.id === decoded.id);
     if (!user) return res.status(404).json({ error: 'Usuario no encontrado.' });
-    res.json({ user: { id: user.id, name: user.name, email: user.email } });
+    res.json({
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        plan: user.plan,
+        subscriptionExpires: user.subscriptionExpires
+      }
+    });
   } catch (e) {
     res.status(401).json({ error: 'Token inválido o expirado.' });
   }
