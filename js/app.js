@@ -450,4 +450,14 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('reg-confirm')?.addEventListener('keydown', e => {
     if (e.key === 'Enter') doRegister();
   });
+
+  // Verificar suscripción cada 30 segundos mientras el usuario está en la app
+  setInterval(() => {
+    if (currentUser && document.getElementById('app').style.display !== 'none') {
+      if (isSubscriptionExpired(currentUser)) {
+        showToast('⚠️ Tu suscripción ha vencido. Redirigiendo...');
+        setTimeout(() => showExpired(), 2000);
+      }
+    }
+  }, 30000);
 });
