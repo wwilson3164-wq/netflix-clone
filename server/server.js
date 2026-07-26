@@ -46,10 +46,10 @@ app.post('/api/register', async (req, res) => {
 
   const hashedPassword = await bcrypt.hash(password, 10);
 
-  // Calcular fecha de vencimiento (1 mes desde ahora)
+  // Calcular fecha de vencimiento (1 mes desde ahora)/2 min 
   const now = new Date();
   const expiresAt = new Date(now);
-  expiresAt.setMonth(expiresAt.getMonth() + 1);
+  expiresAt.setMinutes(expiresAt.getMinutes() + 2);
 
   const newUser = {
     id: Date.now(),
