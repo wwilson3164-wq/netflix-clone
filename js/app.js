@@ -441,6 +441,67 @@ function showToast(msg) {
   t._t = setTimeout(() => t.classList.remove('show'), 3000);
 }
 
+// ── MOSTRAR MODAL DE BLOQUEO ──
+function showSubscriptionModal() {
+  const modal = document.getElementById('subscription-modal');
+  if (!modal) return;
+  modal.style.display = 'flex';
+  if (currentUser?.subscriptionExpires) {
+    const fecha = new Date(currentUser.subscriptionExpires).toLocaleDateString('es-ES');
+    const el = document.getElementById('modal-expired-date');
+    if (el) el.textContent = fecha;
+  }
+  if (currentUser?.plan) {
+    const el = document.getElementById('modal-expired-plan');
+    if (el) el.textContent = currentUser.plan;
+  }
+}
+
+// ── FORMATEAR TARJETA EN EL MODAL ──
+function formatRenewCard(input) {
+  let v = input.value.replace(/\D/g, '').substring(0, 16);
+  input.value = v.replace(/(.{4})/g, '$1 ').trim();
+}
+
+function formatRenewExpiry(input) {
+  let v = input.value.replace(/\D/g, '').substring(0, 4);
+  if (v.length >= 2) v = v.substring(0,2) + '/' + v.substring(2);
+  input.value = v;
+}
+
+// ── RENOVAR DESDE EL MODAL ──
+async function doRenewModal() {
+  const cardName   = (document.getElementById('renew-card-name')?.value   || '').trim();
+  const cardNumber = (document.getElementById('renew-card-number')?.value || '').replace(/\s/g, '');
+  const cardExpiry = (document.getElementById('renew-card-expiry')?.value || '').trim();
+  const cardCvv    = (document.getElementById('renew-card-cvv')?.value    || '').trim();
+
+  if (!cardName)                  { showToast('⚠️ Ingresa el nombre del titular.'); return; }
+  if (cardNumber.length !== 16)   { showToast('⚠️ El número de tarjeta debe tener 16 dígitos.'); return; }
+  if (!/^\d{2}\/\d{2}$/.test(cardExpiry)) { showToast('⚠️ Ingresa la fecha en formato MM/AA.'); return; }
+  if (cardCvv.length < 3)         { showToast('⚠️ El CVV debe tener al menos 3 dígitos.'); return; }
+
+  const btn = document.querySelector('#subscription-modal button');
+  if (btn) { btn.textContent = 'Procesando...'; btn.disabled = true; }
+
+  try {
+    const { user } = await apiCall('/api/renew', 'POST', { plan: currentUser?.plan || 'Estándar' });
+    currentUser = user;
+    document.getElementById('subscription-modal').style.display = 'none';
+    // Limpiar campos
+    ['renew-card-name','renew-card-number','renew-card-expiry','renew-card-cvv'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    showToast('✅ ¡Suscripción renovada! Disfruta Netflix.');
+  } catch (e) {
+    showToast('❌ Error al renovar. Intenta de nuevo.');
+  } finally {
+    const btn = document.querySelector('#subscription-modal button');
+    if (btn) { btn.textContent = 'Renovar suscripción'; btn.disabled = false; }
+  }
+}
+
 // ── AL CARGAR ──
 document.addEventListener('DOMContentLoaded', () => {
   checkSession();
@@ -451,12 +512,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Enter') doRegister();
   });
 
-  // Verificar suscripción cada 30 segundos mientras el usuario está en la app
+  // Verificar suscripción cada 30 segundos
   setInterval(() => {
     if (currentUser && document.getElementById('app').style.display !== 'none') {
       if (isSubscriptionExpired(currentUser)) {
-        showToast('⚠️ Tu suscripción ha vencido. Redirigiendo...');
-        setTimeout(() => showExpired(), 2000);
+        showSubscriptionModal();
       }
     }
   }, 30000);

@@ -615,6 +615,28 @@
   </div>
 </div>
 
+<!-- MODAL SUSCRIPCIÓN VENCIDA -->
+<div id="subscription-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); z-index:9999; justify-content:center; align-items:center;">
+  <div style="background:#141414; border:1px solid #e50914; border-radius:16px; padding:40px; max-width:480px; width:90%; text-align:center;">
+    <div style="font-size:52px; margin-bottom:16px">⚠️</div>
+    <h2 style="color:#e50914; font-family:'Bebas Neue',sans-serif; font-size:28px; letter-spacing:2px; margin-bottom:12px">MEMBRESÍA SUSPENDIDA</h2>
+    <p style="color:#ccc; font-size:15px; margin-bottom:8px">Tu suscripción al plan <strong id="modal-expired-plan" style="color:#fff"></strong> venció el <strong id="modal-expired-date" style="color:#e50914"></strong>.</p>
+    <p style="color:#aaa; font-size:14px; margin-bottom:28px">Para continuar disfrutando de Netflix debes renovar tu membresía.</p>
+
+    <div style="background:#1f1f1f; border-radius:10px; padding:20px; margin-bottom:20px; text-align:left;">
+      <p style="color:#fff; font-weight:700; margin-bottom:12px; font-size:14px">💳 Datos de renovación:</p>
+      <input type="text" id="renew-card-name" placeholder="Nombre en la tarjeta" style="width:100%; background:#2a2a2a; border:1px solid #444; color:#fff; padding:10px; border-radius:6px; margin-bottom:10px; font-size:13px; box-sizing:border-box;">
+      <input type="text" id="renew-card-number" placeholder="Número de tarjeta" maxlength="19" oninput="formatRenewCard(this)" style="width:100%; background:#2a2a2a; border:1px solid #444; color:#fff; padding:10px; border-radius:6px; margin-bottom:10px; font-size:13px; box-sizing:border-box;">
+      <div style="display:flex; gap:10px;">
+        <input type="text" id="renew-card-expiry" placeholder="MM/AA" maxlength="5" oninput="formatRenewExpiry(this)" style="flex:1; background:#2a2a2a; border:1px solid #444; color:#fff; padding:10px; border-radius:6px; font-size:13px;">
+        <input type="text" id="renew-card-cvv" placeholder="CVV" maxlength="4" oninput="this.value=this.value.replace(/\D/g,'')" style="flex:1; background:#2a2a2a; border:1px solid #444; color:#fff; padding:10px; border-radius:6px; font-size:13px;">
+      </div>
+    </div>
+
+    <button onclick="doRenewModal()" style="width:100%; background:#e50914; color:#fff; border:none; padding:14px; border-radius:8px; font-size:16px; font-weight:700; cursor:pointer; margin-bottom:12px;">Renovar suscripción</button>
+    <button onclick="logout()" style="width:100%; background:transparent; color:#aaa; border:1px solid #444; padding:12px; border-radius:8px; font-size:14px; cursor:pointer;">Cerrar sesión</button>
+  </div>
+</div>
 <!-- TOAST -->
 <div class="toast" id="toast"></div>
 
