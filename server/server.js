@@ -123,7 +123,8 @@ app.post('/api/renew', async (req, res) => {
 
     const now = new Date();
     const expiresAt = new Date(now);
-    expiresAt.setMonth(expiresAt.getMonth() + 1);
+    expiresAt.setMinutes(expiresAt.getMinutes() + 2);
+
 
     user.subscriptionExpires = expiresAt.toISOString();
     user.plan = req.body.plan || user.plan;
